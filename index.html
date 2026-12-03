@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaf & Line E-Library</title>
+  <meta name="description" content="A modern e-library for books and video lectures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Leaf and Line home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 32V15M20 23C13 22 9 17 9 10c7 0 11 4 11 13ZM20 18c1-7 5-11 12-11 0 7-4 12-12 13Z"/></svg>
+      </span>
+      <span>Leaf <i>&</i> Line</span>
+    </a>
+
+    <label class="search-box" for="global-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg>
+      <input id="global-search" type="search" placeholder="Search books, authors, topics">
+    </label>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#trending">Browse</a>
+      <a href="#coming-soon">Coming Soon</a>
+      <a href="#video-lectures">Lectures</a>
+      <a href="#history">History</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>
+        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+      </button>
+      <button class="profile-button" id="profile-button" type="button" aria-label="Open account menu">
+      <span id="profile-initials">JL</span>
+      <span class="profile-chevron"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR PERSONAL READING ROOM</p>
+        <h1>Read deeply.<br><em>Learn endlessly.</em></h1>
+        <p class="hero-description">Discover remarkable books and video lectures, all in one thoughtfully curated place.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-open-reader>Start reading</button>
+          <button class="button button-secondary" type="button" data-scroll="#trending">Browse books</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Featured books">
+        <div class="hero-disc disc-one"></div>
+        <div class="hero-disc disc-two"></div>
+        <article class="cover cover-hero cover-lilac">
+          <span class="cover-kicker">THE NEW CLASSIC</span>
+          <h3>The Shape<br>of Silence</h3>
+          <span class="cover-author">MARA ELAN</span>
+        </article>
+        <article class="cover cover-hero cover-blue">
+          <span class="cover-kicker">ESSAYS</span>
+          <h3>Notes on<br>Wonder</h3>
+          <span class="cover-author">LIAM ORR</span>
+        </article>
+        <article class="cover cover-hero cover-green">
+          <span class="cover-kicker">A NOVEL</span>
+          <h3>Where the<br>Light Waits</h3>
+          <span class="cover-author">ELEANOR MAY</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section continue-section" id="continue">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+          <h2>Continue reading</h2>
+        </div>
+      </div>
+      <article class="continue-card">
+        <div class="mini-cover cover-cream">
+          <span>THE</span>
+          <strong>Art of<br>Attention</strong>
+          <small>CLAIRE WEST</small>
+        </div>
+        <div class="continue-info">
+          <p class="book-category">Mindfulness &amp; Daily Life</p>
+          <h3>The Art of Attention</h3>
+          <p>Claire West</p>
+          <div class="progress-meta">
+            <span id="continue-page">Page 42 of 310</span>
+            <span id="progress-percent">14%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <button class="button button-primary resume-button" type="button" data-open-reader>Resume <span>→</span></button>
+      </article>
+    </section>
+
+    <section class="section" id="trending">
+      <div class="section-heading">
+        <div><p class="eyebrow">WHAT EVERYONE IS READING</p><h2>Trending books</h2></div>
+        <div class="row-controls"><button type="button" data-scroll-row="-">←</button><button type="button" data-scroll-row="+">→</button></div>
+      </div>
+      <div class="book-row" id="trending-row"></div>
+    </section>
+
+    <section class="section coming-section" id="coming-soon">
+      <div class="section-heading">
+        <div><p class="eyebrow">ON THE HORIZON</p><h2>Coming soon</h2></div>
+      </div>
+      <div class="coming-grid" id="coming-grid"></div>
+    </section>
+
+    <section class="section readers-section">
+      <div class="section-heading centered">
+        <p class="eyebrow">A SHELF FOR EVERY JOURNEY</p>
+        <h2>Who reads here</h2>
+      </div>
+      <div class="reader-grid" id="reader-grid"></div>
+    </section>
+
+    <section class="section" id="video-lectures">
+      <div class="section-heading">
+        <div><p class="eyebrow">SEE THE IDEAS COME ALIVE</p><h2>Video lectures</h2></div>
+        <button class="button button-secondary" id="upload-video-button" type="button">+ Upload video</button>
+      </div>
+      <div class="video-row" id="video-row"></div>
+    </section>
+
+    <section class="section history-section" id="history">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR READING JOURNEY</p><h2>History</h2></div>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 32V15M20 23C13 22 9 17 9 10c7 0 11 4 11 13ZM20 18c1-7 5-11 12-11 0 7-4 12-12 13Z"/></svg></span><span>Leaf <i>&</i> Line</span></a>
+    <p>Read widely. Think deeply.</p>
+    <nav aria-label="Footer"><a href="#">About</a><a href="#">Contact</a><a href="#">Help</a></nav>
+  </footer>
+
+  <div class="modal" id="reader-modal" aria-hidden="true">
+    <div class="reader-shell" role="dialog" aria-modal="true" aria-label="Book reader">
+      <button class="modal-close" type="button" data-close-reader aria-label="Close reader">×</button>
+      <div class="reader-layout">
+        <article class="book-page" id="book-page">
+          <p class="chapter">Chapter Three</p>
+          <h2>The Art of Attention</h2>
+          <p class="drop-cap">Attention is the beginning of devotion. It asks only that we arrive where we already are, and notice what has been waiting for us in the ordinary light.</p>
+          <p>A page is not an empty thing. It gathers the marks of every person who has passed this way—each hand, each glance, each private question carried into silence.</p>
+          <p>To read slowly is to resist a world that prizes speed. It is to make a small clearing in the noise, and to allow a sentence enough room to become true.</p>
+          <p>What we attend to, we become close to. What we become close to begins to alter the shape of our lives.</p>
+          <blockquote>“The quality of attention determines the quality of experience.”</blockquote>
+        </article>
+        <aside class="related-panel">
+          <h3>Related lectures</h3>
+          <button class="related-video" type="button"><span class="video-thumb green-thumb">▶</span><span><strong>How to read with intention</strong><small>18 min</small></span></button>
+          <button class="related-video" type="button"><span class="video-thumb lilac-thumb">▶</span><span><strong>A deeper kind of focus</strong><small>24 min</small></span></button>
+        </aside>
+      </div>
+      <div class="reader-controls">
+        <button type="button" id="previous-page">← Previous</button>
+        <div class="page-jump"><span id="reader-page-label">Page 42 / 310</span><label>Go to <input id="page-input" type="number" min="1" max="310" value="42"></label></div>
+        <div class="zoom-controls"><button type="button" id="zoom-out">−</button><span id="zoom-label">100%</span><button type="button" id="zoom-in">+</button></div>
+        <button type="button" id="next-page">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="upload-modal" aria-hidden="true">
+    <form class="small-modal" id="upload-form" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-upload aria-label="Close">×</button>
+      <p class="eyebrow">SHARE YOUR KNOWLEDGE</p>
+      <h2>Upload a video lecture</h2>
+      <label>Video file<input type="file" accept="video/*" required></label>
+      <label>Title<input type="text" placeholder="Lecture title" required></label>
+      <label>Linked book<select><option>The Art of Attention</option><option>Where the Light Waits</option><option>Notes on Wonder</option></select></label>
+      <label>Description<textarea placeholder="A short description" rows="3"></textarea></label>
+      <button class="button button-primary" type="submit">Submit for approval</button>
+    </form>
+  </div>
+
+  <div class="modal" id="account-modal" aria-hidden="true">
+    <form class="small-modal account-modal" id="login-form" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" data-close-account aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2>Sign in to your account</h2>
+      <label>Email address<input type="email" value="jordan@example.com" required></label>
+      <label>Password<input type="password" value="password" required></label>
+      <button class="button button-primary" type="submit">Login</button>
+      <button class="text-button" id="logout-button" type="button">Log out</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
